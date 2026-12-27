@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom'
+import { Smile, Baby, Sparkles, Zap, ShieldCheck, HeartPulse, ArrowUpRight } from 'lucide-react'
+const icons={Smile,Baby,Sparkles,Zap,ShieldCheck,HeartPulse}
+export default function ServiceCard({service}) { const Icon=icons[service.icon]||Smile; return <Link to={`/services/${service.slug}`} className="card p-6 group hover:-translate-y-1 transition-all"><span className={`w-12 h-12 rounded-2xl grid place-items-center ${service.emergency?'bg-red-50 text-red-600':'bg-blue-50 text-brand'}`}><Icon size={23}/></span><h3 className="text-lg font-extrabold text-[#102d59] mt-5">{service.title}</h3><p className="muted text-sm mt-2">{service.short}</p><span className="mt-5 inline-flex items-center gap-2 text-brand font-extrabold text-sm">Explore service <ArrowUpRight size={16}/></span></Link> }
